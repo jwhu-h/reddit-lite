@@ -1,0 +1,103 @@
+.filters {
+  background-color: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow);
+}
+
+.filterSection {
+  margin-bottom: var(--spacing-lg);
+}
+
+.filterSection:last-child {
+  margin-bottom: 0;
+}
+
+.filterTitle {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--spacing-md);
+}
+
+.filterButtons {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.filterButton {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background-color: var(--hover-bg);
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.filterButton:hover {
+  background-color: var(--border-color);
+  transform: translateY(-2px);
+}
+
+.filterButton.active {
+  background-color: var(--reddit-orange);
+  color: white;
+}
+
+.filterIcon {
+  font-size: var(--font-size-lg);
+}
+
+.subredditList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.subredditButton {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background-color: var(--hover-bg);
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.subredditButton:hover {
+  background-color: var(--border-color);
+  transform: translateY(-2px);
+}
+
+.subredditButton.active {
+  background-color: var(--reddit-orange);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .filters {
+    padding: var(--spacing-md);
+  }
+
+  .filterButtons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .subredditList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filterButton,
+  .subredditButton {
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+}

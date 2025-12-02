@@ -1,0 +1,257 @@
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--spacing-md);
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  background-color: var(--card-bg);
+  border-radius: var(--radius-lg);
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.3s ease;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.closeButton {
+  position: sticky;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  float: right;
+  z-index: 10;
+  padding: var(--spacing-sm);
+  background-color: var(--hover-bg);
+  border-radius: 50%;
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+}
+
+.closeButton:hover {
+  background-color: var(--border-color);
+  transform: scale(1.1);
+}
+
+.postContent {
+  padding: var(--spacing-xl);
+  clear: both;
+}
+
+.postHeader {
+  margin-bottom: var(--spacing-lg);
+}
+
+.postTitle {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.3;
+}
+
+.metadata {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.subreddit {
+  font-weight: 600;
+  color: var(--reddit-orange);
+}
+
+.author {
+  color: var(--text-secondary);
+}
+
+.time {
+  color: var(--text-secondary);
+}
+
+.separator {
+  color: var(--text-secondary);
+}
+
+.imageContainer {
+  margin-bottom: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--secondary-bg);
+}
+
+.postImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.selftext {
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.selftext p {
+  margin-bottom: var(--spacing-md);
+}
+
+.selftext a {
+  color: var(--reddit-orange);
+  text-decoration: underline;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--spacing-lg);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.commentsSection {
+  margin-top: var(--spacing-xl);
+}
+
+.commentsTitle {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.commentsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.comment {
+  padding: var(--spacing-md);
+  background-color: var(--hover-bg);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--border-color);
+}
+
+.commentHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.commentAuthor {
+  font-weight: 600;
+  color: var(--reddit-orange);
+}
+
+.commentTime {
+  color: var(--text-secondary);
+}
+
+.commentScore {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.commentBody {
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.commentBody p {
+  margin-bottom: var(--spacing-sm);
+}
+
+.commentBody a {
+  color: var(--reddit-orange);
+  text-decoration: underline;
+}
+
+.replies {
+  margin-top: var(--spacing-md);
+}
+
+.loadingComments {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--text-secondary);
+}
+
+.noComments {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .modal {
+    max-height: 95vh;
+    margin: var(--spacing-sm);
+  }
+
+  .postContent {
+    padding: var(--spacing-lg);
+  }
+
+  .postTitle {
+    font-size: 20px;
+  }
+
+  .comment {
+    margin-left: 0 !important;
+    padding: var(--spacing-sm);
+  }
+
+  .replies {
+    margin-left: var(--spacing-md);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,70 @@
+.header {
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: var(--spacing-md) 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.logoIcon {
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.titleAccent {
+  color: var(--reddit-orange);
+}
+
+.darkModeToggle {
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--hover-bg);
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkModeToggle:hover {
+  background-color: var(--border-color);
+  transform: scale(1.05);
+}
+
+.darkModeToggle:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: var(--font-size-lg);
+  }
+  
+  .logoIcon {
+    width: 28px;
+    height: 28px;
+  }
+}
